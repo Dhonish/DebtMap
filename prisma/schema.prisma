@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String?  @unique
+  passwordHash String?
+  isAnonymous  Boolean  @default(false)
+  streakDays   Int      @default(0)
+  lastActiveAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  debts         Debt[]
+  payments      Payment[]
+  scenarios     Scenario[]
+  chatMessages  ChatMessage[]
+  stories       Story[]
+  guideProgress GuideProgress[]
+  alerts        Alert[]
+}
+
+model Debt {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  type           String // student loan, credit card, medical, personal loan, payday loan
+  balance        Float
+  interestRate   Float
+  minimumPayment Float
+  dueDate        Int // Day of the month (1-31)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  payments Payment[]
+}
+
+model Payment {
+  id     String   @id @default(cuid())
+  debtId String
+  debt   Debt     @relation(fields: [debtId], references: [id], onDelete: Cascade)
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount Float
+  paidAt DateTime @default(now())
+  note   String?
+}
+
+model Scenario {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String
+  parameters Json // Stores JSON string or object
+  result     Json
+  createdAt  DateTime @default(now())
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String // 'user' or 'coach'
+  content   String
+  sessionId String
+  createdAt DateTime @default(now())
+}
+
+model Story {
+  id           String   @id @default(cuid())
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  content      String
+  debtType     String
+  incomeRange  String
+  timeToPayoff String
+  approved     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model GuideProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guideSlug   String
+  completedAt DateTime @default(now())
+
+  @@unique([userId, guideSlug])
+}
+
+model Alert {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String // warning, milestone, notification
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
