@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DebtMap 🧭
 
-## Getting Started
+> **Finally understand your money.**
+> A financial navigator built specifically for first-generation college students and immigrants who have little to no financial literacy support.
 
-First, run the development server:
+DebtMap is a full-stack web application designed to feel like a knowledgeable, empathetic friend. It eschews the cold, clinical look of traditional fintech dashboards and the robotic feel of AI tools in favor of a warm, human, and trustworthy experience. 
+
+## 🎨 Design Philosophy & Tone
+
+If you are contributing to this project, please adhere to our core design principles:
+* **Visuals:** Warm off-whites (`#FAF8F5`), deep navy (`#1B2A4A`), and muted sage green (`#6B8F71`). No neon, no glassmorphism, no overly rounded "AI" bubbles. Spacing should feel editorial.
+* **Typography:** Clean but not sterile (Inter or Instrument Sans).
+* **Tone:** Empathetic, jargon-free, and straightforward. Never use words like "leverage" or "optimize." Use accessible language like "pay off," "figure out," and "plan."
+* **UX:** Error messages should be human ("Something went wrong — try again in a second"). Empty states should be encouraging.
+
+## 🛠️ Tech Stack
+
+**Frontend**
+* [Next.js 14](https://nextjs.org/) (App Router) + TypeScript
+* [Tailwind CSS](https://tailwindcss.com/) (Custom palette config)
+* [shadcn/ui](https://ui.shadcn.com/) (Restyled for warmth)
+* [Framer Motion](https://www.framer.com/motion/) (Subtle, meaningful animations)
+* [Recharts](https://recharts.org/) (Debt visualization)
+
+**Backend & Data**
+* [Node.js](https://nodejs.org/) with [Express](https://expressjs.com/)
+* [PostgreSQL](https://www.postgresql.org/) (via [Prisma ORM](https://www.prisma.io/))
+* [Redis](https://redis.io/) (Session caching & AI rate limiting)
+* [NextAuth.js](https://next-auth.js.org/) (Email/Password, Google OAuth, Anonymous mode)
+
+**AI Layer**
+* OpenAI GPT-4o (Empathetic financial coach chatbot)
+
+**Infrastructure**
+* Docker & Docker Compose
+
+## ✨ Key Features
+
+1.  **Dashboard:** Personalized debt snapshot, progress rings, and a motivational streak tracker.
+2.  **Debt Tracker:** Color-coded urgency mapping for various debt types (student, medical, payday).
+3.  **Payoff Roadmap:** Interactive avalanche vs. snowball strategy comparisons and timelines.
+4.  **Scenario Simulator:** "What if?" modeling for missed payments, consolidation, or income changes.
+5.  **Financial Coach:** Plain-English, conversational AI assistant (iMessage style layout).
+6.  **Learn Hub:** Bite-sized, beginner-friendly guides on financial fundamentals.
+7.  **Alerts & Detector:** Analyzes loan offers and flags predatory terms with safer alternatives.
+8.  **Community Stories:** Anonymous, relatable debt-payoff stories to inspire users.
+
+## 🚀 Getting Started
+
+Follow these instructions to get the project up and running on your local machine.
+
+### Prerequisites
+
+* [Node.js](https://nodejs.org/en/download/) (v18 or higher)
+* [Docker Desktop](https://www.docker.com/products/docker-desktop) (for PostgreSQL and Redis)
+* [Git](https://git-scm.com/)
+
+### 1. Clone the repository
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+git clone [https://github.com/your-username/DebtMap.git](https://github.com/your-username/DebtMap.git)
+cd DebtMap
