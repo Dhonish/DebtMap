@@ -83,7 +83,7 @@ export function AlertsClient() {
               <div className="space-y-2">
                 <h4 className="font-medium text-[#1B2A4A]">Safer Alternatives:</h4>
                 <ul className="list-disc pl-5 text-[#1B2A4A]/80 space-y-1">
-                  <li>Look for a local Credit Union offering "Payday Alternative Loans" (PALs).</li>
+                  <li>Look for a local Credit Union offering &quot;Payday Alternative Loans&quot; (PALs).</li>
                   <li>Ask your employer for a payroll advance.</li>
                   <li>Negotiate a payment plan with your current creditors.</li>
                 </ul>
@@ -103,7 +103,7 @@ export function AlertsClient() {
             </CardHeader>
             <CardContent className="space-y-6">
               <p className="text-[#1B2A4A]/80 leading-relaxed">
-                This loan is very expensive. While it might not technically be a "payday loan," the interest rate will cost you a significant amount over time. 
+                This loan is very expensive. While it might not technically be a &quot;payday loan,&quot; the interest rate will cost you a significant amount over time. 
               </p>
               <p className="text-[#1B2A4A]/80 leading-relaxed">
                 If you must take this loan, try to pay it off as quickly as possible, well before the term ends, to avoid heavy interest charges.

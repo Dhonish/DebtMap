@@ -3,7 +3,7 @@ import { authOptions } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Plus, MessageSquare, TrendingUp, Calendar, AlertCircle } from "lucide-react"
+import { Plus, MessageSquare, TrendingUp, Calendar } from "lucide-react"
 import Link from "next/link"
 
 export default async function DashboardPage() {

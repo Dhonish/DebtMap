@@ -2,8 +2,7 @@
 
 import { useState, useMemo } from "react"
 import { Debt } from "@prisma/client"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { calculatePayoff } from "@/lib/payoffCalculator"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts"
 import { AlertTriangle, Briefcase, Plus, ArrowRightLeft } from "lucide-react"
@@ -189,7 +188,7 @@ export function SimulatorClient({ debts }: { debts: Debt[] }) {
                     tickLine={false} 
                   />
                   <Tooltip 
-                    formatter={(value: any, name: any) => [`$${Number(value).toLocaleString()}`, name === 'baseline' ? 'Current Path' : 'Simulated Path']}
+                    formatter={(value, name) => [`$${Number(value ?? 0).toLocaleString()}`, name === 'baseline' ? 'Current Path' : 'Simulated Path']}
                     contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                   />
                   <Legend verticalAlign="top" height={36} iconType="circle" />

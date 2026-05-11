@@ -58,7 +58,7 @@ export function calculatePayoff(
       debt.balance += interestForMonth
       
       // Determine minimum payment (must cover interest at least in a real scenario, but we'll use the defined min payment or balance if smaller)
-      let payment = Math.min(debt.minimumPayment, debt.balance)
+      const payment = Math.min(debt.minimumPayment, debt.balance)
       
       debt.balance -= payment
       monthPaid += payment

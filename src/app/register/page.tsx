@@ -49,7 +49,7 @@ export default function RegisterPage() {
         router.push("/dashboard")
         router.refresh()
       }
-    } catch (error) {
+    } catch {
       setError("Something went wrong — try again in a second")
     } finally {
       setIsLoading(false)

@@ -7,7 +7,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { ArrowLeft } from "lucide-react"
 
 export default function LoginPage() {
@@ -36,7 +36,7 @@ export default function LoginPage() {
 
       router.push("/dashboard")
       router.refresh()
-    } catch (error) {
+    } catch {
       setError("Something went wrong — try again in a second")
     } finally {
       setIsLoading(false)

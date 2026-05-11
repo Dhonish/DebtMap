@@ -70,8 +70,9 @@ export const authOptions: NextAuthOptions = {
     },
     async jwt({ token, user }) {
       if (user) {
+        const authenticatedUser = user as typeof user & { isAnonymous?: boolean }
         token.id = user.id
-        token.isAnonymous = (user as any).isAnonymous
+        token.isAnonymous = Boolean(authenticatedUser.isAnonymous)
       }
       return token
     }

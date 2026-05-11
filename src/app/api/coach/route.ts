@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
-import { prisma } from "@/lib/prisma"
 
 const MOCK_RESPONSES = [
   "That's a great question. Basically, APR is the true cost of borrowing money for a year. It includes the interest rate plus any fees. If you have a card with 20% APR and carry a $100 balance for a year, it'll cost you roughly $20. Does that make sense, or would you like me to explain how it's calculated monthly?",
@@ -18,7 +17,7 @@ export async function POST(request: Request) {
       return new NextResponse("Unauthorized", { status: 401 })
     }
 
-    const { message } = await request.json()
+    await request.json()
 
     // Mock an AI delay
     await new Promise(resolve => setTimeout(resolve, 1500))

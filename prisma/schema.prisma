@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -59,8 +59,8 @@ model Scenario {
   userId     String
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   title      String
-  parameters Json // Stores JSON string or object
-  result     Json
+  parameters String
+  result     String
   createdAt  DateTime @default(now())
 }
 

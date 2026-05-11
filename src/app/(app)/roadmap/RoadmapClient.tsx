@@ -4,7 +4,6 @@ import { useState, useMemo } from "react"
 import { Debt } from "@prisma/client"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { calculatePayoff, PayoffStrategy } from "@/lib/payoffCalculator"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
 import { AlertCircle, Calendar, DollarSign, TrendingDown } from "lucide-react"
@@ -12,9 +11,6 @@ import { AlertCircle, Calendar, DollarSign, TrendingDown } from "lucide-react"
 export function RoadmapClient({ debts }: { debts: Debt[] }) {
   const [extraPayment, setExtraPayment] = useState<number>(0)
   const [strategy, setStrategy] = useState<PayoffStrategy>("avalanche")
-
-  const totalMinimums = useMemo(() => debts.reduce((sum, d) => sum + d.minimumPayment, 0), [debts])
-  const totalBalance = useMemo(() => debts.reduce((sum, d) => sum + d.balance, 0), [debts])
 
   const avalancheResult = useMemo(() => calculatePayoff(debts, "avalanche", extraPayment), [debts, extraPayment])
   const snowballResult = useMemo(() => calculatePayoff(debts, "snowball", extraPayment), [debts, extraPayment])
@@ -140,7 +136,7 @@ export function RoadmapClient({ debts }: { debts: Debt[] }) {
                   tickLine={false} 
                 />
                 <Tooltip 
-                  formatter={(value: any) => [`$${Number(value).toLocaleString()}`, 'Remaining Balance']}
+                  formatter={(value) => [`$${Number(value ?? 0).toLocaleString()}`, 'Remaining Balance']}
                   contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                 />
                 <Line 

@@ -69,7 +69,7 @@ export function CoachClient({ isAnonymous }: { isAnonymous: boolean }) {
           { id: (Date.now() + 1).toString(), role: "coach", content: data.reply }
         ])
       }
-    } catch (error) {
+    } catch {
       setMessages(prev => [
         ...prev, 
         { id: (Date.now() + 1).toString(), role: "coach", content: "Sorry, I'm having trouble connecting right now. Can we try again in a bit?" }

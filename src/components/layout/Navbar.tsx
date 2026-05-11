@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useSession, signOut } from "next-auth/react"
 import { Button } from "@/components/ui/button"
-import { Menu, UserCircle, LogOut } from "lucide-react"
+import { Menu, LogOut } from "lucide-react"
 
 export function Navbar({ onMenuClick }: { onMenuClick?: () => void }) {
   const { data: session, status } = useSession()

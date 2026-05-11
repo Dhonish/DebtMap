@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Story } from "@prisma/client"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
+import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
@@ -179,7 +179,7 @@ export function StoriesClient({ initialStories }: { initialStories: Story[] }) {
               </div>
               <CardContent className="p-6">
                 <p className="text-[#1B2A4A]/80 leading-relaxed whitespace-pre-wrap">
-                  "{story.content}"
+                  &ldquo;{story.content}&rdquo;
                 </p>
               </CardContent>
               <CardFooter className="px-6 py-4 bg-muted/10 border-t border-border/50">
